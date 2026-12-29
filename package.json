@@ -1,0 +1,33 @@
+{
+  "name": "mcp-server-hiworks",
+  "version": "0.4.0",
+  "description": "하이웍스(Hiworks) 메일 조회·발송 MCP 서버 (비공식, 외부 패키지 없음)",
+  "type": "module",
+  "bin": {
+    "mcp-server-hiworks": "server.mjs"
+  },
+  "files": [
+    "*.mjs",
+    "setup.ps1"
+  ],
+  "scripts": {
+    "test": "node test/read.mjs && node test/send.mjs"
+  },
+  "engines": {
+    "node": ">=20.11"
+  },
+  "keywords": [
+    "mcp",
+    "modelcontextprotocol",
+    "hiworks",
+    "email",
+    "korean"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmswow/mcp-server-hiworks.git"
+  },
+  "homepage": "https://github.com/cmswow/mcp-server-hiworks#readme",
+  "bugs": "https://github.com/cmswow/mcp-server-hiworks/issues"
+}
