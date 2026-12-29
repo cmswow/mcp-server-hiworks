@@ -1,6 +1,6 @@
 {
   "name": "mcp-server-hiworks",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "하이웍스(Hiworks) 메일 MCP 서버. 메일 목록, 검색, 읽기와 미리보기 후 발송을 지원하는 비공식 도구 (외부 패키지 없음)",
   "type": "module",
   "bin": {

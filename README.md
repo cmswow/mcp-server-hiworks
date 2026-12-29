@@ -2,9 +2,12 @@
 
 Claude 같은 AI 도구에서 하이웍스(Hiworks) 메일을 찾고, 읽고, 보낼 수 있게 해 주는 MCP 서버입니다.
 
+✅ **2026-12-29 실제 하이웍스 메일함에서 작동 확인** (버전 0.4.1, Windows)<br>
+검색어로 메일 찾기, 본문 검색, 여러 통 읽기, HTML 발송을 지원합니다. 비밀번호는 AI에게 전달되지 않습니다.
+
 > 개인이 만든 비공식 프로젝트이며, 하이웍스 운영사와 관련이 없습니다.
 >
-> *Unofficial MCP server for Hiworks mail (Korean groupware): list, search and read mail over POP3S, with opt-in two-step sending over SMTPS. No dependencies.*
+> *Unofficial MCP server for Hiworks mail (Korean groupware): list, search and read mail over POP3S, with opt-in two-step sending over SMTPS. No dependencies. Verified against the live Hiworks service on 2026-12-29 (v0.4.1).*
 
 - **기본은 읽기 전용입니다.** 발송은 직접 켜야 하고, 켜도 미리보기를 거쳐야 보낼 수 있습니다.
 - **메일을 삭제하는 기능이 없습니다.**
