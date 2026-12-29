@@ -1,0 +1,59 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.cmswow/mcp-server-hiworks",
+  "title": "Hiworks Mail (하이웍스 메일, unofficial)",
+  "description": "하이웍스 메일 조회·검색·발송. Unofficial Hiworks mail: list, search, read, opt-in two-step sending.",
+  "repository": {
+    "url": "https://github.com/cmswow/mcp-server-hiworks",
+    "source": "github"
+  },
+  "version": "0.4.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "mcp-server-hiworks",
+      "version": "0.4.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "HIWORKS_USERNAME",
+          "description": "Hiworks mail address. Not needed after running \"npx -y mcp-server-hiworks setup\".",
+          "isRequired": false
+        },
+        {
+          "name": "HIWORKS_PASSWORD",
+          "description": "Mail password (the mail-only password if you use OTP). Not needed after running setup.",
+          "isRequired": false,
+          "isSecret": true
+        },
+        {
+          "name": "HIWORKS_ENABLE_SEND",
+          "description": "Set to 1 to enable the sending tools. Read-only by default.",
+          "isRequired": false
+        },
+        {
+          "name": "HIWORKS_SEND_ALLOW",
+          "description": "Comma-separated domains or addresses that may receive mail.",
+          "isRequired": false
+        },
+        {
+          "name": "HIWORKS_ATTACH_DIR",
+          "description": "Folder whose files may be attached.",
+          "isRequired": false
+        },
+        {
+          "name": "HIWORKS_FROM_NAME",
+          "description": "Display name of the sender.",
+          "isRequired": false
+        },
+        {
+          "name": "HIWORKS_BCC_SELF",
+          "description": "Set to 1 to blind-copy yourself on every mail sent.",
+          "isRequired": false
+        }
+      ]
+    }
+  ]
+}

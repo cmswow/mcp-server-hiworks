@@ -21,21 +21,12 @@ Claude 같은 AI 도구에서 하이웍스(Hiworks) 메일을 찾고, 읽고, �
 2. 하이웍스 웹메일의 **메일 환경설정 > POP3/SMTP**에서 **사용 함**을 선택합니다. 메뉴가 없거나 바꿀 수 없으면 회사의 하이웍스 관리자에게 문의하세요.
 3. 하이웍스에 OTP로 로그인한다면 같은 화면에서 **메일 전용 비밀번호**를 만들어 둡니다.
 
-### 1. 내려받기
+### 1. 계정 등록
+
+터미널에서 실행합니다. 프로그램은 자동으로 내려받습니다.
 
 ```
-git clone https://github.com/cmswow/mcp-server-hiworks.git
-cd mcp-server-hiworks
-```
-
-Git이 없으면 이 페이지의 **Code > Download ZIP**으로 받아 압축을 풀고, 그 폴더에서 터미널을 여세요. 연결한 뒤에 폴더를 옮기면 작동하지 않으니 계속 둘 곳에 받으세요.
-
-npm에는 올리지 않았습니다. npm에 같은 이름의 패키지가 있더라도 이 프로젝트가 아닙니다.
-
-### 2. 계정 등록
-
-```
-node server.mjs setup
+npx -y mcp-server-hiworks setup
 ```
 
 메일 주소와 비밀번호를 물어보고, 저장한 뒤 연결까지 확인합니다. OTP를 쓴다면 하이웍스 비밀번호 대신 메일 전용 비밀번호를 입력하세요.
@@ -50,32 +41,67 @@ macOS와 Linux의 계정 등록은 흉내 낸 환경에서만 검사했고, 실�
 
 등록 대신 환경 변수 `HIWORKS_USERNAME`과 `HIWORKS_PASSWORD`를 쓸 수도 있습니다. 설정 파일에 적으면 비밀번호가 그대로 남으니 되도록 `setup`을 쓰세요.
 
-### 3. AI 도구에 연결
-
-아래 경로는 예시입니다. 실제로 내려받은 폴더의 `server.mjs` 전체 경로로 바꾸세요. Windows에서도 `/`를 쓰면 됩니다.
+### 2. AI 도구에 연결
 
 **Claude Code**
 
+Windows (PowerShell 또는 명령 프롬프트):
+
 ```
-claude mcp add hiworks-mail --scope user -- node "C:/tools/mcp-server-hiworks/server.mjs"
+claude mcp add hiworks-mail --scope user -- cmd /c npx -y mcp-server-hiworks
+```
+
+macOS, Linux:
+
+```
+claude mcp add hiworks-mail --scope user -- npx -y mcp-server-hiworks
 ```
 
 **Claude Desktop 등 JSON 설정을 쓰는 도구**
 
 Claude Desktop은 **설정 > 개발자**(Settings > Developer > Edit Config)에서 `claude_desktop_config.json`을 열어 넣습니다. 이미 `mcpServers`가 있으면 그 안에 `hiworks-mail` 항목만 추가하세요.
 
+Windows:
+
 ```json
 {
   "mcpServers": {
     "hiworks-mail": {
-      "command": "node",
-      "args": ["C:/tools/mcp-server-hiworks/server.mjs"]
+      "command": "cmd",
+      "args": ["/c", "npx", "-y", "mcp-server-hiworks"]
+    }
+  }
+}
+```
+
+macOS, Linux:
+
+```json
+{
+  "mcpServers": {
+    "hiworks-mail": {
+      "command": "npx",
+      "args": ["-y", "mcp-server-hiworks"]
     }
   }
 }
 ```
 
 연결한 뒤에는 AI 도구를 완전히 껐다 켜거나 새 세션을 시작하세요.
+
+### AI에게 설치 맡기기
+
+Claude Code처럼 내 PC에서 명령을 실행할 수 있는 AI에게는 이렇게 요청해도 됩니다. 비밀번호는 채팅창에 적지 말고 터미널에 직접 입력하세요.
+
+> https://github.com/cmswow/mcp-server-hiworks 를 README대로 설치하고 연결해 줘. 비밀번호는 내가 터미널에 직접 입력할게.
+
+### 소스에서 실행하기
+
+npm을 쓰지 않으려면 저장소를 내려받아 바로 실행할 수 있습니다. 계정 등록은 `node server.mjs setup`이고, 연결할 때는 `cmd /c npx -y mcp-server-hiworks`나 `npx -y mcp-server-hiworks` 자리에 `node "내려받은 폴더의 전체 경로/server.mjs"`를 씁니다.
+
+```
+git clone https://github.com/cmswow/mcp-server-hiworks.git
+```
 
 ## 사용 예
 
@@ -107,27 +133,19 @@ Claude Desktop은 **설정 > 개발자**(Settings > Developer > Edit Config)에�
 
 ### 켜는 방법
 
-Claude Code에서는 기존 연결을 지우고 다시 추가합니다.
+Claude Code에서는 기존 연결을 지우고 다시 추가합니다. macOS와 Linux에서는 `cmd /c`를 빼세요.
 
 ```
 claude mcp remove hiworks-mail --scope user
-claude mcp add hiworks-mail --scope user --env HIWORKS_ENABLE_SEND=1 --env HIWORKS_SEND_ALLOW=mycompany.com -- node "C:/tools/mcp-server-hiworks/server.mjs"
+claude mcp add hiworks-mail --scope user --env HIWORKS_ENABLE_SEND=1 --env HIWORKS_SEND_ALLOW=mycompany.com -- cmd /c npx -y mcp-server-hiworks
 ```
 
-JSON 설정을 쓰는 도구에서는 `env`를 추가합니다.
+JSON 설정을 쓰는 도구에서는 `args` 아래에 `env`를 추가합니다. 앞줄 끝에 쉼표를 넣는 것을 잊지 마세요.
 
 ```json
-{
-  "mcpServers": {
-    "hiworks-mail": {
-      "command": "node",
-      "args": ["C:/tools/mcp-server-hiworks/server.mjs"],
-      "env": {
-        "HIWORKS_ENABLE_SEND": "1",
-        "HIWORKS_SEND_ALLOW": "mycompany.com"
-      }
-    }
-  }
+"env": {
+  "HIWORKS_ENABLE_SEND": "1",
+  "HIWORKS_SEND_ALLOW": "mycompany.com"
 }
 ```
 
@@ -180,15 +198,16 @@ JSON 설정을 쓰는 도구에서는 `env`를 추가합니다.
 먼저 연결을 확인해 보세요. 메일을 보내지 않습니다.
 
 ```
-node server.mjs --check
+npx -y mcp-server-hiworks --check
 ```
 
 | 증상 | 확인할 것 |
 |---|---|
 | `로그인 실패` | 웹메일의 **메일 환경설정 > POP3/SMTP**가 **사용 함**인지, OTP를 쓴다면 메일 전용 비밀번호를 넣었는지, 같은 화면의 **허용 국가**에 현재 접속한 국가가 들어 있는지 확인하세요 |
-| `등록된 하이웍스 계정이 없습니다` | `node server.mjs setup`을 실행하세요 |
+| `등록된 하이웍스 계정이 없습니다` | `npx -y mcp-server-hiworks setup`을 실행하세요 |
 | `저장된 비밀번호를 풀지 못했습니다` | 등록한 PC나 Windows 사용자가 바뀐 경우입니다. `setup`을 다시 실행하세요 |
-| AI 도구에 메일 도구가 안 보임 | `server.mjs`의 전체 경로가 맞는지, `node -v`가 20.11 이상인지 확인하고 AI 도구를 다시 시작하세요 |
+| `이 시스템에서 스크립트를 실행할 수 없으므로` | PowerShell의 실행 제한입니다. 명령 프롬프트(cmd)를 열어 같은 명령을 실행하세요 |
+| AI 도구에 메일 도구가 안 보임 | `node -v`가 20.11 이상인지, Windows에서 `cmd /c`를 넣었는지 확인하고 AI 도구를 다시 시작하세요 |
 | 발송 도구가 안 보임 | `HIWORKS_ENABLE_SEND`가 정확히 `1`인지 확인하고 AI 도구를 다시 시작하세요 |
 | `허용 목록에 없는 주소입니다` | `HIWORKS_SEND_ALLOW`에 그 주소나 도메인을 추가하세요. 하위 도메인은 따로 적어야 합니다 |
 | `첨부가 꺼져 있습니다` | `HIWORKS_ATTACH_DIR`에 첨부할 파일이 있는 폴더를 지정하세요 |
@@ -209,9 +228,9 @@ node server.mjs --check
 
 ## 업데이트와 삭제
 
-업데이트는 내려받은 폴더에서 `git pull`을 실행하고 AI 도구를 다시 시작하면 됩니다. ZIP으로 받았다면 새로 받아 덮어쓰세요. 등록한 계정은 그대로 유지됩니다.
+`npx`는 처음 받은 버전을 계속 쓸 수 있습니다. 새 버전으로 바꾸려면 연결 설정의 `mcp-server-hiworks`를 `mcp-server-hiworks@latest`로 바꾸세요. AI 도구를 시작할 때마다 최신 버전을 확인합니다. 등록한 계정은 그대로 유지됩니다.
 
-삭제하려면 AI 도구에서 연결을 지우고(Claude Code는 `claude mcp remove hiworks-mail --scope user`) 내려받은 폴더와 사용자 폴더의 `.hiworks-mail` 폴더를 지웁니다. macOS와 Linux에서는 저장된 비밀번호도 지웁니다.
+삭제하려면 AI 도구에서 연결을 지우고(Claude Code는 `claude mcp remove hiworks-mail --scope user`) 사용자 폴더의 `.hiworks-mail` 폴더를 지웁니다. macOS와 Linux에서는 저장된 비밀번호도 지웁니다.
 
 ```
 security delete-generic-password -s mcp-server-hiworks   # macOS
